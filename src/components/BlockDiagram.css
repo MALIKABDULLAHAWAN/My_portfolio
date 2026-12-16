@@ -1,0 +1,51 @@
+/* The diagram is drawn in white linework on the cobalt cover. */
+.bd { width: 100%; }
+.bd__svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.bd__group rect { fill: none; stroke: rgb(255 255 255 / 0.32); stroke-width: 1; stroke-dasharray: 4 3; }
+.bd__group text { font: 500 10px var(--ff-mono); fill: var(--on-cobalt-3); letter-spacing: 0.08em; }
+
+.bd__block { cursor: pointer; outline: none; transition: opacity 200ms var(--ease-out); }
+.bd__block rect {
+  fill: var(--cobalt-deep); stroke: var(--on-cobalt); stroke-width: 1.25;
+  transition: fill 200ms var(--ease-out), stroke 200ms var(--ease-out);
+}
+.bd__label { font: 600 13px var(--ff-sans); fill: var(--on-cobalt); }
+.bd__sub { font: 400 10.5px var(--ff-mono); fill: var(--on-cobalt-2); transition: fill 200ms var(--ease-out); }
+.bd__block:hover rect { fill: #1a35b4; }
+.bd__block.is-sel rect { fill: var(--on-cobalt); stroke: var(--on-cobalt); }
+.bd__block.is-sel .bd__label { fill: var(--cobalt-deep); }
+.bd__block.is-sel .bd__sub { fill: var(--cobalt); }
+.bd__block:focus-visible rect { stroke: var(--on-cobalt); stroke-width: 3.5; }
+.bd__block.is-sel:focus-visible rect { stroke: var(--cobalt-deep); }
+.bd__block.is-dim { opacity: 0.32; }
+
+.bd__link { stroke: rgb(255 255 255 / 0.72); stroke-width: 1.25; fill: none; }
+.bd__link.is-on { stroke: var(--on-cobalt); stroke-width: 2.5; }
+.bd__link.is-dim { opacity: 0.3; }
+.draw .bd__link { transition: stroke-dashoffset 1100ms var(--ease-out), stroke 200ms var(--ease-out), opacity 200ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms), 0s, 0s; }
+
+/* signal packets: live bids moving through the system */
+.bd__pulse { fill: var(--on-cobalt); transition: fill-opacity 200ms var(--ease-out); }
+.bd__pulse.is-on { r: 4; }
+.bd__pulse.is-dim { fill-opacity: 0.15; }
+
+.bd__readout {
+  display: grid;
+  align-content: start;
+  grid-template-columns: 9.5rem 1fr;
+  gap: var(--s-4);
+  align-items: start;
+  margin-top: var(--s-4);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--on-cobalt);
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
+  min-height: 5.5rem; /* fixed: longest note never shifts the layout */
+}
+.bd__pin { font-size: var(--fs-xs); font-weight: 600; color: var(--on-cobalt); line-height: 1.6; text-transform: uppercase; letter-spacing: 0.06em; }
+.bd__note { font-size: var(--fs-sm); line-height: 1.5; color: var(--on-cobalt); max-width: 60ch; }
+.bd__note--idle { color: var(--on-cobalt-2); }
+
+@media (max-width: 520px) {
+  .bd__readout { grid-template-columns: 1fr; gap: var(--s-1); min-height: 9.5rem; }
+}
