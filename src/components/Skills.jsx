@@ -1,112 +1,68 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
+import SectionHead from './SectionHead'
+import { skills } from '../data'
+import './Skills.css'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: (i = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }
-  })
-}
-
-const skillGroups = [
-  {
-    name: 'Programming Core',
-    badge: 'Core',
-    icon: '🐍',
-    color: '#00d4ff',
-    pills: ['Python', 'C++', 'SQL', 'TypeScript', 'JavaScript']
-  },
-  {
-    name: 'ML & Deep Learning',
-    badge: 'AI',
-    icon: '🤖',
-    color: '#7b2fff',
-    pills: ['TensorFlow', 'PyTorch', 'Scikit-Learn', 'CNNs', 'RNNs', 'LSTMs']
-  },
-  {
-    name: 'Generative AI',
-    badge: 'LLMs',
-    icon: '✨',
-    color: '#ff6b35',
-    pills: ['OpenAI API', 'Groq API', 'RAG', 'Prompt Engineering', 'AI Agents', 'LangChain']
-  },
-  {
-    name: 'Computer Vision',
-    badge: 'CV',
-    icon: '👁️',
-    color: '#00d4ff',
-    pills: ['OpenCV', 'YOLO', 'Face Recognition', 'Emotion Detection', 'Spectrograms']
-  },
-  {
-    name: 'Backend & APIs',
-    badge: 'Server',
-    icon: '⚙️',
-    color: '#7b2fff',
-    pills: ['Flask', 'Node.js', 'REST APIs', 'MySQL', 'React', 'Next.js']
-  },
-  {
-    name: 'Cloud & DevOps',
-    badge: 'Ops',
-    icon: '☁️',
-    color: '#ff6b35',
-    pills: ['AWS EC2', 'AWS S3', 'Linux', 'Git', 'GitHub Actions', 'CI/CD']
-  }
+const FILTERS = [
+  { label: 'All', groups: null },
+  { label: 'Backend', groups: ['Web', 'Backend & data', 'Languages'] },
+  { label: 'AI / ML', groups: ['Machine learning', 'Generative AI', 'Computer vision'] },
+  { label: 'DevOps', groups: ['DevOps', 'Cloud & tools'] },
 ]
 
+const count = skills.reduce((n, g) => n + g.items.length, 0)
+
 export default function Skills() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [active, setActive] = useState('All')
+  const groups = FILTERS.find((f) => f.label === active).groups
 
   return (
-    <section className="skills" id="skills" ref={ref}>
-      <div className="container">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-        >
-          <div className="section-label">Technical Arsenal</div>
-          <h2 className="section-title">
-            What I <span className="gradient">Know</span>
-          </h2>
-          <p className="skills-sub">
-            From training neural networks to shipping full-stack products — here's the stack I actually use in production.
-          </p>
-        </motion.div>
+    <section className="sec" id="interfaces" aria-labelledby="interfaces-title">
+      <SectionHead n="5" id="interfaces" aside={`${count} technologies`}>Supported interfaces</SectionHead>
+      <p className="lede">
+        Tools I have shipped with, grouped the way a datasheet lists supported standards.
+      </p>
 
-        <div className="skills-grid">
-          {skillGroups.map((group, i) => (
-            <motion.div
-              className="skill-group"
-              key={group.name}
-              variants={fadeUp}
-              initial="hidden"
-              animate={inView ? 'visible' : 'hidden'}
-              custom={i + 1}
-              style={{ '--group-accent': group.color }}
-            >
-              <div className="skill-group-top">
-                <div className="skill-group-icon">{group.icon}</div>
-                <span className="skill-badge">{group.badge}</span>
-              </div>
-              <div className="skill-group-name">{group.name}</div>
-              <div className="skill-pills">
-                {group.pills.map((pill) => (
-                  <motion.span
-                    className="skill-pill"
-                    key={pill}
-                    whileHover={{ y: -2, color: 'var(--text)' }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    {pill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      <div className="seg" role="group" aria-label="Highlight technologies by area">
+        {FILTERS.map((f) => (
+          <button
+            key={f.label}
+            type="button"
+            className="seg__btn"
+            aria-pressed={active === f.label}
+            onClick={() => setActive(f.label)}
+          >
+            {f.label}
+          </button>
+        ))}
       </div>
+
+      <table className="dtable skills-table">
+        <caption>Table 4. Supported interfaces</caption>
+        <thead>
+          <tr>
+            <th scope="col">Group</th>
+            <th scope="col">Supported</th>
+          </tr>
+        </thead>
+        <tbody>
+          {skills.map((g) => {
+            const dim = groups && !groups.includes(g.group)
+            return (
+              <tr key={g.group} className={dim ? 'is-dim' : undefined}>
+                <th scope="row" className="skills-table__group">{g.group}</th>
+                <td>
+                  <ul className="chips">
+                    {g.items.map((i) => (
+                      <li key={i}><span className="chip">{i}</span></li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
     </section>
   )
 }

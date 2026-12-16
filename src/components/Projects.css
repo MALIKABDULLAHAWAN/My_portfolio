@@ -1,0 +1,52 @@
+.notes { margin-top: var(--s-6); }
+.note { padding: var(--s-7) 0; border-top: 1px solid var(--rule); }
+.note:first-child { border-top: 1px solid var(--ink); }
+.note:last-child { padding-bottom: var(--s-6); }
+
+.note__head {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: var(--s-2) var(--s-5);
+  margin-bottom: var(--s-3);
+}
+.note__title { display: flex; align-items: baseline; gap: var(--s-3); min-width: 0; }
+.note__id { white-space: nowrap; color: var(--cobalt); font-size: var(--fs-sm); font-weight: 500; }
+.note h3 {
+  margin: 0; font-size: 1.35rem; line-height: 1.2; font-weight: 700;
+  font-variation-settings: 'wdth' 85; text-wrap: balance;
+}
+.note__links { display: flex; gap: var(--s-5); flex-wrap: wrap; }
+.note__link { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-sm); }
+.note__link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+.note__summary { margin: 0 0 var(--s-5); }
+
+.note__body { display: grid; gap: var(--s-5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.note__figure { margin: 0; min-width: 0; }
+.note__figure figcaption {
+  margin-top: var(--s-3); font-size: var(--fs-xs); color: var(--ink-2);
+}
+
+.note__points {
+  list-style: none; margin: 0; padding: 0; max-width: 72ch;
+  display: grid; gap: var(--s-3); font-size: var(--fs-sm);
+}
+.note__points li { position: relative; padding-left: var(--s-4); }
+.note__points li::before {
+  content: ''; position: absolute; left: 0; top: 0.5em;
+  width: 6px; height: 6px; background: var(--cobalt);
+}
+
+.note__stack {
+  list-style: none; margin: var(--s-5) 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: var(--s-2);
+}
+.note__stack .chip { white-space: normal; }
+
+.related { margin-top: var(--s-7); }
+.related h3 { margin: 0 0 var(--s-4); font-size: 1.35rem; font-weight: 700; font-variation-settings: 'wdth' 85; }
+.related__scroll { overflow-x: auto; }
+.related .dtable th[scope='row'] { font-weight: 600; }
+.related__private { color: var(--ink-3); }
+
+@media (min-width: 1000px) {
+  .note__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); max-width: none; }
+}

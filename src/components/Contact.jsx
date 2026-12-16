@@ -1,73 +1,83 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa'
+import { useState } from 'react'
+import { FiCheck, FiCopy, FiDownload, FiMail } from 'react-icons/fi'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
+import { person } from '../data'
+import SectionHead from './SectionHead'
+import './Shell.css'
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }
-  })
-}
+const channels = [
+  { code: 'EML', label: 'Email', value: person.email, href: `mailto:${person.email}`, Icon: FiMail, action: 'Write an email' },
+  { code: 'LNK', label: 'LinkedIn', value: person.linkedinHandle, href: person.linkedin, Icon: FaLinkedin, action: 'Open profile', external: true },
+  { code: 'GIT', label: 'GitHub', value: person.githubHandle, href: person.github, Icon: FaGithub, action: 'Browse repositories', external: true },
+  { code: 'PDF', label: 'Resume', value: 'Malik_Abdullah_Awan_Resume.pdf', href: person.resume, Icon: FiDownload, action: 'Download', download: true },
+]
 
 export default function Contact() {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [copy, setCopy] = useState('idle') // idle | done | failed
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(person.email)
+      setCopy('done')
+    } catch {
+      setCopy('failed')
+    }
+    window.setTimeout(() => setCopy('idle'), 2400)
+  }
 
   return (
-    <section className="contact" id="contact" ref={ref}>
-      <div className="container">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-        >
-          <div className="section-label">Get In Touch</div>
-        </motion.div>
+    <section className="sec contact blueprint" id="ordering" aria-labelledby="ordering-title">
+      <SectionHead n="7" id="ordering">Ordering information</SectionHead>
 
-        <motion.div
-          className="contact-card"
-          variants={fadeUp}
-          initial="hidden"
-          animate={inView ? 'visible' : 'hidden'}
-          custom={1}
-        >
-          <h2 className="contact-big">
-            Let's Build<br />
-            <span className="gradient">Something Real</span>
-          </h2>
-          <p className="contact-sub">
-            Currently open to full-time roles, internships, and AI collaborations. If you're working on something ambitious, I'd love to hear about it.
-          </p>
-          <div className="contact-links">
-            <a
-              href="mailto:muhammadabdullahasif1074@gmail.com"
-              className="contact-btn email"
-            >
-              <FaEnvelope size={16} />
-              <span>muhammadabdullahasif1074@gmail.com</span>
-            </a>
-            <a
-              href="https://github.com/MALIKABDULLAHAWAN"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-btn gh"
-            >
-              <FaGithub size={16} />
-              <span>MALIKABDULLAHAWAN</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/malikabdullahawan-ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-btn li"
-            >
-              <FaLinkedin size={16} />
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </motion.div>
+      <div className="contact__grid">
+      <div className="contact__lead">
+      <p className="contact__big">
+        Building something that has to work in production? Email is the fastest way to reach me.
+      </p>
+
+      <div className="contact__email">
+        <a className="btn btn--primary" href={`mailto:${person.email}`}>
+          <FiMail aria-hidden="true" size={16} />
+          <span>{person.email}</span>
+        </a>
+        <button type="button" className="btn" onClick={copyEmail} aria-live="polite">
+          {copy === 'done' ? <FiCheck aria-hidden="true" size={16} /> : <FiCopy aria-hidden="true" size={16} />}
+          <span>{copy === 'done' ? 'Copied' : copy === 'failed' ? 'Copy blocked, select the address' : 'Copy address'}</span>
+        </button>
+      </div>
+      </div>
+
+      <table className="dtable contact__table">
+        <caption>Table 5. Channels</caption>
+        <thead>
+          <tr>
+            <th scope="col">Channel</th>
+            <th scope="col">Address</th>
+            <th scope="col" className="r">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {channels.map(({ code, label, value, href, Icon, action, external, download }) => (
+            <tr key={code}>
+              <th scope="row">
+                <span className="contact__ch"><Icon aria-hidden="true" size={15} />{label}</span>
+              </th>
+              <td className="mono contact__val">{value}</td>
+              <td className="r">
+                <a
+                  className="textlink"
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  {...(download ? { download: true } : {})}
+                  aria-label={`${action}: ${label}`}
+                >
+                  {action}
+                </a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       </div>
     </section>
   )
