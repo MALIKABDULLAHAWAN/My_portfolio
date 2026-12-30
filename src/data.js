@@ -121,7 +121,7 @@ export const projects = [
       { label: 'ChromaDB', sub: 'cosine retrieval' },
       { label: 'Report', sub: 'fully cited' },
     ],
-    repo: 'https://github.com/MALIKABDULLAHAWAN/Autonomous-Research-Agents-System',
+    repo: 'https://github.com/MALIKABDULLAHAWAN/Autonomous-Research-Agent-System',
   },
   {
     id: 'AN-02',
